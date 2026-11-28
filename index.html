@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>데일리 트렌드 뷰어</title>
+<title>@kle.solution 데일리 트렌드 뷰어</title>
 <style>
   :root {
-    --bg: #0f1115; --panel: #171a21; --card: #1c2029; --border: #2a2f3a;
-    --text: #e8eaf0; --muted: #9aa3b2; --accent: #ff4d6d; --accent2: #4d9fff;
+    --bg: #0a0a0c; --panel: #141318; --card: #1b1a21; --border: #2e2c38;
+    --text: #ececf1; --muted: #a9a9b4; --accent: #a066ff; --accent2: #c4c4cc;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: -apple-system, "Apple SD Gothic Neo", "Pretendard", sans-serif; }
-  header { position: sticky; top: 0; z-index: 50; background: rgba(15,17,21,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,12,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   header h1 { font-size: 20px; font-weight: 800; }
   header h1 span { color: var(--accent); }
+  header h1 .brand { color: var(--accent2); font-size: 14px; font-weight: 600; margin-left: 8px; letter-spacing: .3px; }
   #today { color: var(--muted); font-size: 13px; }
   #searchForm { margin-left: auto; display: flex; gap: 6px; }
   #searchInput { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 13px; color: var(--text); font-size: 13px; width: 230px; }
@@ -41,7 +42,7 @@
   .card:hover { transform: translateY(-3px); border-color: var(--accent2); }
   .thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
   .grid.shorts .thumb { aspect-ratio: 9/13; }
-  .rank { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.75); color: #ffd166; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 7px; }
+  .rank { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.75); color: #d9d9e0; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 7px; }
   .rank.top { background: var(--accent); color: #fff; }
   .len { position: absolute; right: 8px; background: rgba(0,0,0,.8); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 5px; }
   .meta { padding: 10px 12px 12px; }
@@ -73,14 +74,14 @@
   .modelcard .mid { font-size: 13px; font-weight: 700; word-break: break-all; line-height: 1.35; }
   .modelcard .msub { margin-top: 7px; display: flex; gap: 8px; align-items: center; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
   .pill { border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 700; }
-  .pill.t2v { background: rgba(255,77,109,.16); color: var(--accent); }
-  .pill.i2v { background: rgba(77,159,255,.16); color: var(--accent2); }
+  .pill.t2v { background: rgba(160,102,255,.18); color: var(--accent); }
+  .pill.i2v { background: rgba(196,196,204,.14); color: var(--accent2); }
   .newslist { display: flex; flex-direction: column; gap: 6px; }
   .newsitem { display: flex; gap: 10px; align-items: baseline; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; text-decoration: none; color: var(--text); }
   .newsitem:hover { border-color: var(--accent); }
   .newsitem .badge { flex-shrink: 0; font-size: 10.5px; font-weight: 700; border-radius: 6px; padding: 2px 7px; }
-  .badge.kr { background: rgba(255,77,109,.16); color: var(--accent); }
-  .badge.gl { background: rgba(77,159,255,.16); color: var(--accent2); }
+  .badge.kr { background: rgba(160,102,255,.18); color: var(--accent); }
+  .badge.gl { background: rgba(196,196,204,.14); color: var(--accent2); }
   .newsitem .ntitle { font-size: 13.5px; line-height: 1.4; flex: 1; }
   .newsitem .nsrc { flex-shrink: 0; color: var(--muted); font-size: 12px; }
 
@@ -111,7 +112,7 @@
   .postcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; cursor: pointer; transition: border-color .12s, transform .12s; }
   .postcard:hover { border-color: var(--accent2); transform: translateY(-2px); }
   .postcard .phead { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
-  .postcard .prank { background: var(--panel); color: #ffd166; font-weight: 800; font-size: 12px; padding: 2px 9px; border-radius: 7px; }
+  .postcard .prank { background: var(--panel); color: #d9d9e0; font-weight: 800; font-size: 12px; padding: 2px 9px; border-radius: 7px; }
   .postcard .prank.top { background: var(--accent); color: #fff; }
   .postcard .pacct { font-size: 13px; font-weight: 700; }
   .postcard .pacct small { color: var(--muted); font-weight: 400; margin-left: 3px; }
@@ -134,10 +135,10 @@
 </head>
 <body>
 <header>
-  <h1>데일리 <span>트렌드</span> 뷰어</h1>
+  <h1>데일리 <span>트렌드</span> 뷰어 <small class="brand">@kle.solution</small></h1>
   <div id="today"></div>
   <form id="searchForm">
-    <input id="searchInput" type="search" placeholder="유튜브 검색어 입력 (예: AI 광고)">
+    <input id="searchInput" type="search" placeholder="유튜브 검색어 입력 (예: 왁싱 브이로그)">
     <button id="searchBtn" type="submit">🔍 검색</button>
   </form>
   <button id="refreshBtn">🔄 새로고침</button>

@@ -36,18 +36,20 @@ IMG_CACHE_MAX = 600
 # ---------------------------------------------------------------- 유튜브
 # 카테고리 → 유튜브 검색어 매핑
 CATEGORIES = {
-    "먹방": "먹방",
-    "뷰티/패션": "뷰티 메이크업 패션",
-    "브이로그": "브이로그",
-    "예능/코미디": "예능 웃긴 영상",
-    "영화/드라마": "영화 드라마 리뷰",
-    "테크/IT": "테크 리뷰",
-    "지식/교육": "지식 교양",
-    "여행": "여행",
-    "동물": "강아지 고양이",
+    "왁싱": ["왁싱", "브라질리언 왁싱", "왁싱샵", "왁싱 브이로그", "슈가링 왁싱"],
+    "헤드스파": ["헤드스파", "두피 마사지", "두피관리", "헤드스파 ASMR"],
+    "미용교육": ["미용 교육", "왁싱 교육", "피부관리 교육", "뷰티 창업", "1인샵 창업"],
+    "피부관리": ["피부관리", "피부관리실", "에스테틱 관리", "관리실 브이로그", "홈케어 피부관리"],
 }
 # "전체" 탭은 아래 카테고리들을 합쳐 조회수순으로 재정렬
-ALL_MERGE = ["먹방", "브이로그", "예능/코미디", "뷰티/패션", "영화/드라마", "여행"]
+ALL_MERGE = ["왁싱", "헤드스파", "미용교육", "피부관리"]
+
+
+def category_queries(category):
+    """카테고리 이름 → 검색어 리스트 (문자열 하나만 있어도 동작)."""
+    q = CATEGORIES.get(category, category)
+    return list(q) if isinstance(q, (list, tuple)) else [q]
+
 
 # 검색 필터 protobuf: 업로드 날짜 (2=오늘, 3=이번 주, 4=이번 달)
 PERIOD_CODE = {"day": 2, "week": 3, "month": 4}
@@ -64,8 +66,7 @@ PERIOD_EXCLUDE = {
 IG_APP_ID = "936619743392459"  # instagram.com 웹이 쓰는 공개 앱 ID
 ACCOUNTS_FILE = os.path.join(BASE_DIR, "reels_accounts.json")
 DEFAULT_IG_ACCOUNTS = [
-    "openai", "runwayapp", "pika_labs", "lumalabsai", "midjourney",
-    "klingai_official", "heygen_official", "higgsfield.ai", "googledeepmind",
+    "blabla_lizzypark", "dupibondang",
 ]
 
 # ---------------------------------------------------------------- X (트위터)
@@ -260,11 +261,11 @@ def get_videos(category: str, period: str, shorts: bool, force: bool, enrich: bo
         if query:
             queries = [query]
         elif category == "전체":
-            queries = [CATEGORIES[c] for c in ALL_MERGE]
+            queries = [q for c in ALL_MERGE for q in category_queries(c)]
         elif category == "AI":
             queries = AI_YT_QUERIES
         else:
-            queries = [CATEGORIES.get(category, category)]
+            queries = category_queries(category)
         vids = merge_yt_searches(queries, period, shorts)
         if enrich:
             enrich_likes(vids)
